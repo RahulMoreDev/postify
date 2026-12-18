@@ -42,7 +42,6 @@
 }
 
 .postify-brand-copy,
-.sidebar-profile > span:last-child,
 .stack-note > span:last-child {
   display: flex;
   flex-direction: column;
@@ -168,14 +167,6 @@
   font-size: 10px;
 }
 
-.sidebar-profile {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding: 12px 2px 0;
-}
-
 .profile-avatar {
   width: 31px;
   height: 31px;
@@ -189,13 +180,27 @@
   font-weight: 700;
 }
 
-.sidebar-profile strong,
+.dashboard-profile {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: 3px;
+  white-space: nowrap;
+}
+
+.dashboard-profile-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-profile strong,
 .stack-note strong {
   font-size: 11px;
   font-weight: 700;
 }
 
-.sidebar-profile small,
+.dashboard-profile small,
 .stack-note small {
   margin-top: 3px;
   color: #969088;
@@ -1242,8 +1247,7 @@
     margin: 0;
   }
 
-  .storage-card,
-  .sidebar-profile {
+  .storage-card {
     display: none;
   }
 
@@ -1310,6 +1314,10 @@
     order: 3;
     width: 40px;
     height: 40px;
+  }
+
+  .dashboard-profile {
+    order: 4;
   }
 
   .metrics-grid {

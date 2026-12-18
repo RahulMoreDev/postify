@@ -1,4 +1,5 @@
-const API_URL = '/api'
+const DEFAULT_API_URL = import.meta.env.DEV ? '/api' : 'https://postifyi-backend.vercel.app'
+const API_URL = (import.meta.env.VITE_API_URL?.trim() || DEFAULT_API_URL).replace(/\/+$/, '')
 
 export function getPostDate(post) {
   if (post?.createdAt) {

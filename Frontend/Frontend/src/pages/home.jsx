@@ -190,6 +190,10 @@ export default function Home() {
             <Icon name="bell" size={17} />
             <span />
           </button>
+          <div className="dashboard-profile" aria-label="Profile: Rahul More">
+            <span className="profile-avatar" aria-hidden="true">RM</span>
+            <span className="dashboard-profile-copy"><strong>Rahul More</strong><small>@rahulmore</small></span>
+          </div>
         </header>
 
         <div className="dashboard-grid">

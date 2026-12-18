@@ -53,11 +53,6 @@ export default function Sidebar({ activeView, onNavigate, counts }) {
         <div className="storage-meter"><span /></div>
         <span className="storage-caption">Upload up to 10 MB per image</span>
       </div>
-
-      <div className="sidebar-profile">
-        <span className="profile-avatar">RM</span>
-        <span><strong>Rahul More</strong><small>@rahulmore</small></span>
-      </div>
     </aside>
   )
 }

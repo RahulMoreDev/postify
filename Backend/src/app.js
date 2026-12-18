@@ -3,11 +3,16 @@ const multer = require('multer');
 const mongoose = require('mongoose');
 const usermodel = require('./model/user.schema');
 const uploadImage = require('./service/service.storage');
+const connectDB = require('./db/db');
 const cors = require('cors');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(async (req, res, next) => {
+   await connectDB();
+   next();
+});
 
 const upload = multer({
    storage: multer.memoryStorage(),

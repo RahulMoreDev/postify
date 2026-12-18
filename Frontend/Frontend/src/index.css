@@ -142,6 +142,32 @@ button {
   height: 34px;
 }
 
+.topbar-profile {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.topbar-profile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topbar-profile-copy strong {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.topbar-profile-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .page-content {
   width: min(100% - 48px, 960px);
   flex: 1;
@@ -612,9 +638,12 @@ h1 span {
     height: 15px;
   }
 
-  .profile-dot {
+  .topbar-profile {
     order: 2;
     margin-left: auto;
+  }
+
+  .profile-dot {
     width: 29px;
     height: 29px;
     font-size: 10px;

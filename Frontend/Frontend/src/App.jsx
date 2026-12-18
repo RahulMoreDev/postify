@@ -25,7 +25,10 @@ function AppLayout() {
             Feed
           </NavLink>
         </nav>
-        <div className="profile-dot" aria-label="Rahul More’s profile">RM</div>
+        <div className="topbar-profile" aria-label="Profile: Rahul More">
+          <span className="profile-dot" aria-hidden="true">RM</span>
+          <span className="topbar-profile-copy"><strong>Rahul More</strong><small>@rahulmore</small></span>
+        </div>
       </header>
 
       <main className="page-content">

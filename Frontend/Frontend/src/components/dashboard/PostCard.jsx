@@ -1,4 +1,5 @@
 import Icon from './Icon.jsx'
+import ProfileAvatar from '../ProfileAvatar.jsx'
 import { getPostDate } from '../../services/posts.js'
 
 function formatTime(post) {
@@ -34,7 +35,7 @@ export default function PostCard({ post, isSaved, isLiked, onToggleSave, onToggl
   return (
     <article className="post-card">
       <header className="post-card-header">
-        <span className="profile-avatar post-avatar">RM</span>
+        <ProfileAvatar className="profile-avatar post-avatar" alt="" />
         <div className="post-author">
           <strong>Rahul More</strong>
           <span>@rahulmore · {formatTime(post)}</span>

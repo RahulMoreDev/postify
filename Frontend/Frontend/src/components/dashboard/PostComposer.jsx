@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
+import ProfileAvatar from '../ProfileAvatar.jsx'
 import { prepareImageForUpload } from '../../services/imageProcessing.js'
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024
@@ -84,7 +85,7 @@ export default function PostComposer({ onCreate, submitting }) {
   return (
     <form className="composer-card" onSubmit={handleSubmit}>
       <div className="composer-topline">
-        <span className="profile-avatar composer-avatar">RM</span>
+        <ProfileAvatar className="profile-avatar composer-avatar" alt="" />
         <label className="sr-only" htmlFor="post-caption">Write a caption</label>
         <textarea
           id="post-caption"

@@ -2,6 +2,7 @@ import { Link, NavLink, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import CreatePost from './pages/CreatePost.jsx'
 import Feed from './pages/Feed.jsx'
 import Home from './pages/home.jsx'
+import ProfileAvatar from './components/ProfileAvatar.jsx'
 
 function AppLayout() {
   return (
@@ -26,7 +27,7 @@ function AppLayout() {
           </NavLink>
         </nav>
         <div className="topbar-profile" aria-label="Profile: Rahul More">
-          <span className="profile-dot" aria-hidden="true">RM</span>
+          <ProfileAvatar className="profile-dot" alt="" />
           <span className="topbar-profile-copy"><strong>Rahul More</strong><small>@rahulmore</small></span>
         </div>
       </header>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Sidebar from '../components/dashboard/Sidebar.jsx'
 import Icon from '../components/dashboard/Icon.jsx'
+import ProfileAvatar from '../components/ProfileAvatar.jsx'
 import PostComposer from '../components/dashboard/PostComposer.jsx'
 import PostCard from '../components/dashboard/PostCard.jsx'
 import { AnalyticsPanel, MetricsBar, RecentActivity, TrendsPanel } from '../components/dashboard/DashboardInsights.jsx'
@@ -191,7 +192,7 @@ export default function Home() {
             <span />
           </button>
           <div className="dashboard-profile" aria-label="Profile: Rahul More">
-            <span className="profile-avatar" aria-hidden="true">RM</span>
+            <ProfileAvatar className="profile-avatar" alt="" />
             <span className="dashboard-profile-copy"><strong>Rahul More</strong><small>@rahulmore</small></span>
           </div>
         </header>
@@ -269,7 +270,7 @@ export default function Home() {
                 window.setTimeout(() => document.getElementById('post-caption')?.focus(), 0)
               }}>Create a post</button>
             </section>
-            <p className="stack-note"><span className="profile-avatar">RM</span><span><strong>Built with the MERN stack</strong><small>MongoDB · Express · React · Node</small></span></p>
+            <p className="stack-note"><ProfileAvatar className="profile-avatar" alt="" /><span><strong>Built with the MERN stack</strong><small>MongoDB · Express · React · Node</small></span></p>
           </aside>
         </div>
       </main>

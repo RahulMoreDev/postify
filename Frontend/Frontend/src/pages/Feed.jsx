@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getPosts } from '../services/posts.js'
+import ProfileAvatar from '../components/ProfileAvatar.jsx'
 
 export default function Feed() {
   const navigate = useNavigate()
@@ -59,7 +60,7 @@ export default function Feed() {
             <article className="feed-card" key={post._id}>
               {post.image && <img src={post.image} alt={post.caption} loading="lazy" />}
               <div className="feed-card-caption">
-                <span className="post-avatar" aria-hidden="true">P</span>
+                <ProfileAvatar className="post-avatar" />
                 <p>{post.caption}</p>
               </div>
             </article>

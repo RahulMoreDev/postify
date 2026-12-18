@@ -131,6 +131,7 @@ button {
   display: grid;
   place-items: center;
   border-radius: 50%;
+  object-fit: cover;
   background: #e9d8c4;
   color: #73553b;
   font-size: 12px;

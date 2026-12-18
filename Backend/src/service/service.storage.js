@@ -5,12 +5,12 @@ const imagekit = new ImageKit({
 });
 
 
-async function uploadImage(buffer) {
+async function uploadImage(buffer, fileName) {
 
 const result = await imagekit.files.upload({
 
   file: buffer.toString('base64'),
-   fileName: 'image.png'
+   fileName
 });
 
 return result;

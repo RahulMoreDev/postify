@@ -354,6 +354,22 @@ h1 span {
   object-fit: contain;
 }
 
+.create-page .image-crop-control {
+  margin: 10px 0 0;
+  color: #77756e;
+  font-size: 12px;
+}
+
+.create-page .image-crop-control select {
+  padding: 8px 10px;
+  border: 1px solid #e3e8f2;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
 .change-image {
   position: absolute;
   right: 12px;

@@ -50,7 +50,7 @@ app.post('/create-post', upload.single('image'), async (req, res) => {
 
    let image;
    if (req.file) {
-      const uploadResult = await uploadImage(req.file.buffer);
+      const uploadResult = await uploadImage(req.file.buffer, req.file.originalname);
       image = uploadResult.url;
    }
 

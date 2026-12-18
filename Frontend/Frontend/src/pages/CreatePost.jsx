@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createPost } from '../services/posts.js'
+import { prepareImageForUpload } from '../services/imageProcessing.js'
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
@@ -8,6 +9,7 @@ export default function CreatePost() {
   const navigate = useNavigate()
   const [file, setFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('')
+  const [cropRatio, setCropRatio] = useState('original')
   const [caption, setCaption] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -52,7 +54,8 @@ export default function CreatePost() {
     setError('')
     setIsSubmitting(true)
     try {
-      await createPost({ file, caption: caption.trim() })
+      const uploadFile = await prepareImageForUpload(file, cropRatio)
+      await createPost({ file: uploadFile, caption: caption.trim() })
       navigate('/feed')
     } catch (requestError) {
       setError(requestError.message || 'Could not connect to the server. Please try again.')
@@ -78,7 +81,12 @@ export default function CreatePost() {
           <label className={`upload-area${previewUrl ? ' has-image' : ''}`} htmlFor="post-image">
             {previewUrl ? (
               <>
-                <img className="image-preview" src={previewUrl} alt="Selected image preview" />
+                <img
+                  className="image-preview"
+                  src={previewUrl}
+                  alt="Selected image preview"
+                  style={cropRatio === 'original' ? undefined : { aspectRatio: cropRatio, objectFit: 'cover' }}
+                />
                 <span className="change-image">Change image</span>
               </>
             ) : (
@@ -92,6 +100,17 @@ export default function CreatePost() {
             )}
             <input id="post-image" name="image" type="file" accept="image/*" onChange={handleFileChange} />
           </label>
+          {previewUrl && (
+            <label className="image-crop-control">
+              Crop image
+              <select aria-label="Image crop ratio" value={cropRatio} onChange={(event) => setCropRatio(event.target.value)}>
+                <option value="original">Original</option>
+                <option value="1">Square</option>
+                <option value="0.8">Portrait (4:5)</option>
+                <option value="1.7777778">Landscape (16:9)</option>
+              </select>
+            </label>
+          )}
         </div>
 
         <div className="form-section caption-section">
@@ -117,7 +136,7 @@ export default function CreatePost() {
         <div className="form-actions">
           <span className="privacy-note">Shared with everyone</span>
           <button className="publish-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Publishing...' : 'Publish post'}
+            {isSubmitting ? 'Preparing and publishing...' : 'Publish post'}
             {!isSubmitting && <span aria-hidden="true">↗</span>}
           </button>
         </div>

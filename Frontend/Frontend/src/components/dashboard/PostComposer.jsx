@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
+import { prepareImageForUpload } from '../../services/imageProcessing.js'
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
@@ -8,8 +9,10 @@ export default function PostComposer({ onCreate, submitting }) {
   const [file, setFile] = useState(null)
   const [previewUrl, setPreviewUrl] = useState('')
   const [status, setStatus] = useState('published')
+  const [cropRatio, setCropRatio] = useState('original')
   const [scheduledAt, setScheduledAt] = useState('')
   const [error, setError] = useState('')
+  const [isPreparing, setIsPreparing] = useState(false)
   const fileInput = useRef(null)
   const previewRef = useRef('')
   const [minimumScheduleTime] = useState(() => (
@@ -60,16 +63,23 @@ export default function PostComposer({ onCreate, submitting }) {
     }
 
     try {
-      await onCreate({ file, caption: caption.trim(), status, scheduledAt })
+      setIsPreparing(true)
+      const uploadFile = await prepareImageForUpload(file, cropRatio)
+      await onCreate({ file: uploadFile, caption: caption.trim(), status, scheduledAt })
       setCaption('')
       chooseFile(null)
+      setCropRatio('original')
       setScheduledAt('')
       setStatus('published')
       if (fileInput.current) fileInput.current.value = ''
     } catch (requestError) {
       setError(requestError.message || 'Your post could not be saved.')
+    } finally {
+      setIsPreparing(false)
     }
   }
+
+  const isBusy = submitting || isPreparing
 
   return (
     <form className="composer-card" onSubmit={handleSubmit}>
@@ -87,15 +97,32 @@ export default function PostComposer({ onCreate, submitting }) {
       </div>
 
       {previewUrl && (
-        <div className="composer-preview-wrap">
-          <img className="composer-preview" src={previewUrl} alt="Selected post preview" />
-          <button className="preview-remove" type="button" aria-label="Remove selected image" onClick={() => {
-            chooseFile(null)
-            if (fileInput.current) fileInput.current.value = ''
-          }}>
-            <Icon name="close" size={15} />
-          </button>
-        </div>
+        <>
+          <div className="composer-preview-wrap" style={cropRatio === 'original' ? undefined : { aspectRatio: cropRatio }}>
+            <img
+              className="composer-preview"
+              src={previewUrl}
+              alt="Selected post preview"
+              style={cropRatio === 'original' ? undefined : { height: '100%', objectFit: 'cover' }}
+            />
+            <button className="preview-remove" type="button" aria-label="Remove selected image" onClick={() => {
+              chooseFile(null)
+              setCropRatio('original')
+              if (fileInput.current) fileInput.current.value = ''
+            }}>
+              <Icon name="close" size={15} />
+            </button>
+          </div>
+          <label className="image-crop-control">
+            Crop image
+            <select aria-label="Image crop ratio" value={cropRatio} onChange={(event) => setCropRatio(event.target.value)}>
+              <option value="original">Original</option>
+              <option value="1">Square</option>
+              <option value="0.8">Portrait (4:5)</option>
+              <option value="1.7777778">Landscape (16:9)</option>
+            </select>
+          </label>
+        </>
       )}
 
       {status === 'scheduled' && (
@@ -135,9 +162,9 @@ export default function PostComposer({ onCreate, submitting }) {
             <option value="draft">Save draft</option>
             <option value="scheduled">Schedule</option>
           </select>
-          <button className="publish-button" type="submit" disabled={submitting}>
+          <button className="publish-button" type="submit" disabled={isBusy}>
             <Icon name={status === 'scheduled' ? 'calendar' : 'send'} size={14} />
-            {submitting ? 'Saving...' : status === 'draft' ? 'Save draft' : status === 'scheduled' ? 'Schedule post' : 'Publish post'}
+            {isPreparing ? 'Preparing image...' : submitting ? 'Saving...' : status === 'draft' ? 'Save draft' : status === 'scheduled' ? 'Schedule post' : 'Publish post'}
           </button>
         </div>
       </div>
